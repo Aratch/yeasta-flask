@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="">
+      {% if title %}
+      <title>{{ title }} - Yeasta</title>
+      {% else %}
+      <title>Welcome to Yeasta</title>
+      {% endif %}
+  <!-- <link rel="stylesheet" href="css/style.css"> -->
+    </head>
+    <body>
+      <div>
+        Yeasta:
+        <a href="/index">Home</a>
+        <a href="/login">Login</a>
+      </div>
+      <hr>
+      {% with messages = get_flashed_messages() %}
+      {% if messages %}
+      <ul>
+        {% for message in messages %}
+        <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </body>
+</html>
